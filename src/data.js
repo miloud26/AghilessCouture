@@ -3,7 +3,7 @@ export const data = [
     id: "l-2",
     name: "عباية ستر الانصاف",
     price: 6200,
-    delevery: "حسب الطلب",
+    delevery: "حسب الولاية",
     clr: [],
     size: [],
     descImag:
