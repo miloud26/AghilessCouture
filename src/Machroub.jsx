@@ -56,8 +56,10 @@ function Machroub() {
             id="title"
             sx={{
               textAlign: "right",
-              fontSize: "20px",
-              marginBottom: "8px",
+              fontWeight: "bold",
+
+              fontSize: "19px",
+              marginBottom: "15px",
             }}
           >
             {slug}
@@ -66,8 +68,9 @@ function Machroub() {
             id="title"
             sx={{
               textAlign: "right",
-              fontSize: "20px",
+              fontSize: "22px",
               marginBottom: "8px",
+              fontWeight: "bold",
             }}
           >
             رقم الهاتف :
