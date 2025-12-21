@@ -4,13 +4,11 @@ import { data } from "./data";
 
 function Machroub() {
   const id = "l-2";
-  const { price, name, descImag, themImg } = data.filter(
+  const { price, name, descImag, themImg, phone, slug } = data.filter(
     (item) => item?.id === id
   )[0];
   return (
     <Box>
- 
-
       <Box
         padding={"12px 250px"}
         display={"flex"}
@@ -52,8 +50,38 @@ function Machroub() {
               marginBottom: "8px",
             }}
           >
-            {name}
+            ✨ {name}
           </Typography>
+          <Typography
+            id="title"
+            sx={{
+              textAlign: "right",
+              fontSize: "20px",
+              marginBottom: "8px",
+            }}
+          >
+            {slug}
+          </Typography>
+          <Typography
+            id="title"
+            sx={{
+              textAlign: "right",
+              fontSize: "20px",
+              marginBottom: "8px",
+            }}
+          >
+            رقم الهاتف :
+            <a
+              href={`tel:${phone}`}
+              style={{
+                textDecoration: "none",
+                marginRight: "6px",
+              }}
+            >
+              {phone}
+            </a>
+          </Typography>
+
           <Typography sx={{ marginBottom: "2px", textAlign: "right" }}>
             <Rating value={5} readOnly />
           </Typography>
