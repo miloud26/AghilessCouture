@@ -2124,7 +2124,7 @@ export default function Form({ id }) {
                 id="priceDelevery"
                 sx={{ fontWeight: "bold", fontSize: "22px" }}
               >
-                {delevry == 0 || delevry == undefined
+                {delevry === 0 || delevry === undefined
                   ? "حسب الولاية"
                   : `${delevry} دج`}
               </Typography>
@@ -2145,7 +2145,7 @@ export default function Form({ id }) {
                 id="total"
                 sx={{ fontWeight: "bold", fontSize: "22px" }}
               >
-                {delevry == 0 || delevry == undefined
+                {delevry === 0 || delevry === undefined
                   ? `${quantity * price} دج`
                   : `${quantity * price + delevry} دج`}
               </Typography>
