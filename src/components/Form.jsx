@@ -1817,20 +1817,18 @@ export default function Form({ id }) {
   const [quantity, setQuantity] = useState("1");
   const [modelColr, setModelColr] = useState("");
   const [modelSize, setModelSize] = useState("");
-  const [fakeBtn, setFakeBtn] = useState(false);
+  const fakeBtn = false;
   const [correctNumber, setCorrectNumber] = useState(false);
   const [delevry, setDelevery] = useState("0");
   const phoneInput = useRef(null);
 
-  const { clr, size, price, delevery } = data.filter(
-    (item) => item.id === id,
-  )[0];
+  const { clr, size, price } = data.filter((item) => item.id === id)[0];
 
   const communeInfo = Object.values(
     wilayaCommuneInfo.filter((item) => item.name === wilaya)[0],
   );
   useEffect(() => {
-    const price = priceDelevry.filter((item) => item.name === wilaya)[0].del;
+    const price = priceDelevry.filter((item) => item.name === wilaya)[0]?.del;
     setDelevery(price);
   }, [wilaya]);
 
