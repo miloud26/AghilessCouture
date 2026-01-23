@@ -1,4 +1,4 @@
-import { Box, Divider, Rating, Typography } from "@mui/material";
+import { Box, Divider, Rating, Typography, Paper, Button } from "@mui/material";
 import Form from "./components/Form";
 import { data } from "./data";
 
@@ -7,8 +7,49 @@ function Phyto() {
   const { price, name, descImag, themImg, slug } = data.filter(
     (item) => item?.id === id,
   )[0];
+
+  const goToForm = () => {
+    window.scrollTo({
+      top: 500,
+      behavior: "smooth", // Smooth scrolling animation
+    });
+  };
   return (
     <Box>
+      <>
+        <Box sx={{ height: 90 }} />
+
+        <Paper
+          elevation={10}
+          sx={{
+            position: "fixed",
+            bottom: 0,
+            left: 0,
+            width: "100%",
+            p: 2,
+            zIndex: 1300,
+          }}
+        >
+          <Button
+            onClick={goToForm}
+            fullWidth
+            variant="contained"
+            size="large"
+            sx={{
+              py: 1.5,
+              fontSize: "1.1rem",
+              borderRadius: "12px",
+              backgroundColor: "#000",
+              fontWeight: "bold",
+              "&:hover": {
+                backgroundColor: "#111",
+              },
+            }}
+          >
+            🛒 اطلب الآن — الدفع عند الاستلام
+          </Button>
+        </Paper>
+      </>
       <Box
         padding={"12px 250px"}
         display={"flex"}
