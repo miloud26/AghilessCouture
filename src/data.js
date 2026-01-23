@@ -8,7 +8,7 @@ export const data = [
     price: "6200",
     delevery: "حسب الولاية",
     clr: ["الباج", "البرجندي"],
-    size: ["T1(38-40-42)", "T2(44-46-48-50)"],
+    size: ["T1(38-40-42)", "T2(44-46-48-50)", "T3(55-56)"],
     descImag:
       "https://res.cloudinary.com/dsqon0kae/image/upload/v1766255508/ELECTRONEQUE_19_kghch7.png",
     themImg:

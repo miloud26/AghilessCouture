@@ -1,14 +1,57 @@
-import { Box, Divider, Rating, Typography } from "@mui/material";
+import { Box, Divider, Rating, Typography, Paper, Button } from "@mui/material";
 import Form from "./components/Form";
 import { data } from "./data";
 
 function Machroub() {
   const id = "l-2";
   const { price, name, descImag, themImg, phone, slug } = data.filter(
-    (item) => item?.id === id
+    (item) => item?.id === id,
   )[0];
+  const goToForm = () => {
+    window.scrollTo({
+      top: 545,
+      behavior: "smooth", // Smooth scrolling animation
+    });
+  };
   return (
     <Box>
+      <>
+        <Paper
+          elevation={0}
+          sx={{
+            position: "fixed",
+            bottom: "-10px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "95%",
+            p: 2,
+            zIndex: 1300,
+            backgroundColor: "transparent",
+
+            // إخفاء على الحاسوب
+            display: { xs: "block", md: "none" },
+          }}
+        >
+          <Button
+            onClick={goToForm}
+            fullWidth
+            variant="contained"
+            size="large"
+            sx={{
+              py: 1.5,
+              fontSize: "1.1rem",
+              borderRadius: "12px",
+              backgroundColor: "#000",
+              fontWeight: "bold",
+              "&:hover": {
+                backgroundColor: "#111",
+              },
+            }}
+          >
+            🛒 اطلب الآن — الدفع عند الاستلام
+          </Button>
+        </Paper>
+      </>
       <Box
         padding={"12px 250px"}
         display={"flex"}
