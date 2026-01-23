@@ -10,24 +10,27 @@ function Phyto() {
 
   const goToForm = () => {
     window.scrollTo({
-      top: 500,
+      top: 520,
       behavior: "smooth", // Smooth scrolling animation
     });
   };
   return (
     <Box>
       <>
-        <Box sx={{ height: 90 }} />
-
         <Paper
-          elevation={10}
+          elevation={0}
           sx={{
             position: "fixed",
-            bottom: 0,
-            left: 0,
-            width: "100%",
+            bottom: "-10px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "95%",
             p: 2,
             zIndex: 1300,
+            backgroundColor: "transparent",
+
+            // إخفاء على الحاسوب
+            display: { xs: "block", md: "none" },
           }}
         >
           <Button
@@ -50,6 +53,7 @@ function Phyto() {
           </Button>
         </Paper>
       </>
+
       <Box
         padding={"12px 250px"}
         display={"flex"}
