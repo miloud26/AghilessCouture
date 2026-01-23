@@ -26,4 +26,16 @@ export const data = [
     themImg:
       "https://res.cloudinary.com/dsqon0kae/image/upload/v1769128274/WhatsApp_Image_2026-01-23_at_01.19.00_1_pdgnrp.jpg",
   },
+  {
+    id: "l-4",
+    name: "مرهم طبيعي لالام المفاصل",
+    price: 2900,
+    delevery: "حسب الولاية",
+    clr: [],
+    size: [],
+    descImag:
+      "https://res.cloudinary.com/dsqon0kae/image/upload/v1769128290/brand-vision-hd-1769128187569_1_kklwuj.png",
+    themImg:
+      "https://res.cloudinary.com/dsqon0kae/image/upload/v1769128274/WhatsApp_Image_2026-01-23_at_01.19.00_1_pdgnrp.jpg",
+  },
 ];
