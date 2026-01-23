@@ -8,7 +8,7 @@ export const data = [
     price: "6200",
     delevery: "حسب الولاية",
     clr: ["الباج", "البرجندي"],
-    size: ["T1(38-40-42)", "T2(44-46-48-50)", "T3(55-56)"],
+    size: ["Taille 1", "Taille 2"],
     descImag:
       "https://res.cloudinary.com/dsqon0kae/image/upload/v1766255508/ELECTRONEQUE_19_kghch7.png",
     themImg:
@@ -19,7 +19,7 @@ export const data = [
     name: "حذاء عصري للرجال و النساء",
     price: 4600,
     delevery: "حسب الولاية",
-    clr: ["Noir", "Blanc", "Noir", "Blanc", "Noir", "Blanc"],
+    clr: ["Noir", "Blanc"],
     size: [38, 39, 40, 41, 42, 43, 44],
     descImag:
       "https://res.cloudinary.com/dsqon0kae/image/upload/v1769128290/brand-vision-hd-1769128187569_1_kklwuj.png",
