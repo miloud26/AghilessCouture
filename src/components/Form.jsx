@@ -20,6 +20,7 @@ const wilayaCommuneInfo = [
   },
   {
     id: 1,
+    del: 500,
     name: "Adrar",
     com1: "Adrar",
     com2: "Akabli",
@@ -1799,10 +1800,12 @@ const wilayaInfo = wilayaCommuneInfo.map((item) => {
   const { id, name } = item;
   return { id, name };
 });
+const priceDelevry = wilayaCommuneInfo.slice(1).map((item) => {
+  const { id, name, del } = item;
+  return { id, name, del };
+});
 
 export default function Form({ id }) {
-  
-
   const [btnDisebled, setBtnDisebled] = useState(true);
 
   const [purchaise, setPurchaise] = useState(false);
@@ -1811,20 +1814,25 @@ export default function Form({ id }) {
   const [phone, setPhone] = useState("0777651022");
   const [wilaya, setWilaya] = useState("");
   const [adress, setAdress] = useState("");
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState("1");
   const [modelColr, setModelColr] = useState("");
   const [modelSize, setModelSize] = useState("");
   const [fakeBtn, setFakeBtn] = useState(false);
   const [correctNumber, setCorrectNumber] = useState(false);
+  const [delevry, setDelevery] = useState("0");
   const phoneInput = useRef(null);
 
   const { clr, size, price, delevery } = data.filter(
-    (item) => item.id === id
+    (item) => item.id === id,
   )[0];
 
   const communeInfo = Object.values(
-    wilayaCommuneInfo.filter((item) => item.name === wilaya)[0]
+    wilayaCommuneInfo.filter((item) => item.name === wilaya)[0],
   );
+  useEffect(() => {
+    const price = priceDelevry.filter((item) => item.name === wilaya)[0].del;
+    setDelevery(price);
+  }, [wilaya]);
 
   const handleModel = (e) => {
     e.target.classList.toggle("valid");
@@ -1849,7 +1857,6 @@ export default function Form({ id }) {
     }
   }, [isMakeOrder]);
 
-
   useEffect(() => {
     const regex = /^[5-7]\d{8}$/;
     if (!regex.test(phone.slice(1))) {
@@ -1867,7 +1874,6 @@ export default function Form({ id }) {
   }, [phone]);
   useEffect(() => {
     setBtnDisebled(true);
- 
   }, []);
 
   const handleSubmitOrder = async (e) => {
@@ -1881,7 +1887,7 @@ export default function Form({ id }) {
         "date",
         `${new Date().getDate()}/${
           new Date().getMonth() + 1
-        } - ${new Date().getHours()}H : ${new Date().getMinutes()}M`
+        } - ${new Date().getHours()}H : ${new Date().getMinutes()}M`,
       );
       data.append("product", document.getElementById("title")?.innerHTML);
       data.append("name", name);
@@ -1897,7 +1903,7 @@ export default function Form({ id }) {
         {
           method: "POST",
           body: data,
-        }
+        },
       );
 
       setBtnDisebled(false);
@@ -1907,24 +1913,21 @@ export default function Form({ id }) {
         top: 500,
         behavior: "smooth", // Smooth scrolling animation
       });
-     
 
       localStorage.setItem(
         "makeOrder",
         JSON.stringify({
           value: 1,
           expire: new Date().getTime() + 15 * 60 * 60 * 1000,
-        })
+        }),
       );
-
-     
     } catch (error) {
       console.log(error);
     }
   };
   //console.log(window.location.href[window.location.href.length - 1]);
 
-  localStorage.setItem('baseURL', window.location.pathname)
+  localStorage.setItem("baseURL", window.location.pathname);
 
   return (
     <Box>
@@ -2123,10 +2126,10 @@ export default function Form({ id }) {
                 id="priceDelevery"
                 sx={{ fontWeight: "bold", fontSize: "22px" }}
               >
-                {delevery} {/*دج*/}
+                {delevry} دج
               </Typography>
             </Box>
-            {/*<Box
+            <Box
               sx={{
                 direction: "rtl",
                 display: "flex",
@@ -2142,12 +2145,9 @@ export default function Form({ id }) {
                 id="total"
                 sx={{ fontWeight: "bold", fontSize: "22px" }}
               >
-                {quantity === 1
-                  ? +quantity * price + `+${delevery}`
-                  : +quantity * price}{" "}
-                دج
+                {+quantity * price + +delevry} دج
               </Typography>
-            </Box>*/}
+            </Box>
           </Box>
           <Box
             flexDirection={"row"}
@@ -2383,7 +2383,7 @@ export default function Form({ id }) {
             }}
           >
             <Button
-              disabled={btnDisebled ===true ? true : false}
+              disabled={btnDisebled === true ? true : false}
               sx={{
                 fontWeight: "bold",
                 width: "55%",

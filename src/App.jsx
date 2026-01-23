@@ -1,5 +1,6 @@
 import { Routes, Route, useNavigate } from "react-router-dom";
 import React, { lazy, useEffect, startTransition, Suspense } from "react";
+import Shoes from "./Shoes.jsx";
 
 const Machroub = lazy(() => import("./Machroub.jsx"));
 
@@ -28,6 +29,7 @@ const App = () => {
         <Route path="*" element={<Error />} />
 
         <Route path="/products/abaya" element={<Machroub />} />
+        <Route path="/products/shoes" element={<Shoes />} />
       </Routes>
     </Suspense>
   );
