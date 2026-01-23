@@ -19,7 +19,7 @@ export const data = [
     name: "حذاء عصري للرجال و النساء",
     price: 4600,
     delevery: "حسب الولاية",
-    clr: ["Noir", "Blanc"],
+    clr: ["Noir", "Blanc", "Noir", "Blanc", "Noir", "Blanc"],
     size: [38, 39, 40, 41, 42, 43, 44],
     descImag:
       "https://res.cloudinary.com/dsqon0kae/image/upload/v1769128290/brand-vision-hd-1769128187569_1_kklwuj.png",

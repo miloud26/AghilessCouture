@@ -2148,106 +2148,35 @@ export default function Form({ id }) {
             </Box>
           </Box>
           <Box
-            flexDirection={"row"}
             sx={{
-              marginTop: "20px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "2px",
+              display: "grid",
+              gridTemplateColumns: "repeat(4, max-content)",
+              gap: "6px",
+              justifyContent: "center", // توسيط الصفوف في الوسط
             }}
           >
             {clr.map((item, i) => (
-              <>
-                <Box
-                  key={i}
-                  onClick={(e) => {
-                    handleModel(e);
-                    setModelColr(item);
-                  }}
-                  sx={{
-                    //backgroundColor: "#f5f5dc",
-                    width: "fit-content",
-                    height: "40px",
-                    marginRight: "4px",
-                    border: "1px red solid",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontWeight: "bold",
-                    padding: "20px 10px",
-                    borderRadius: "12px",
-                  }}
-                >
-                  {item}
-                </Box>
-              </>
+              <Box
+                key={i}
+                onClick={(e) => {
+                  handleModel(e);
+                  setModelColr(item);
+                }}
+                sx={{
+                  height: "40px",
+                  border: "1px solid red",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontWeight: "bold",
+                  padding: "6px 14px",
+                  borderRadius: "12px",
+                  cursor: "pointer",
+                }}
+              >
+                {item}
+              </Box>
             ))}
-            {/* <Box
-              onClick={(e) => {
-                handleModel(e);
-                setModelColr("Noir");
-              }}
-              sx={{
-                //backgroundColor: "#f5f5dc",
-                width: "fit-content",
-                height: "40px",
-                marginRight: "4px",
-                border: "1px red solid",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: "bold",
-                padding: "20px 30px",
-                borderRadius: "12px",
-                position: "relative",
-                "&::after": {
-                  content: "'🔥 الأكثر طلبا'",
-                  width: "100%",
-                  position: "absolute",
-                  bottom: "-28px",
-                  scale: "1",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  fontSize: "14px",
-                  color: "red",
-                  animation: "scaleAnim 0.5s infinite alternate",
-                  transformOrigin: "center",
-                  "@keyframes scaleAnim": {
-                    from: {
-                      scale: "1",
-                    },
-                    to: {
-                      scale: "1.1",
-                    },
-                  },
-                },
-              }}
-            >
-              Noir
-            </Box>*/}
-
-            {/* <Box
-              onClick={(e) => {
-                handleModel(e);
-                setModelColr("Marron");
-              }}
-              sx={{
-                //backgroundColor: "#f5f5dc",
-                width: "fit-content",
-                height: "40px",
-                marginRight: "4px",
-                border: "1px red solid",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: "bold",
-                padding: "20px 30px",
-                borderRadius: "12px",
-              }}
-            >
-              Marron
-            </Box>*/}
           </Box>
 
           <Box
@@ -2256,7 +2185,7 @@ export default function Form({ id }) {
               gridTemplateColumns: "repeat(5, max-content)",
               gap: "4px",
               justifyContent: "center",
-              marginTop: "15px",
+              marginTop: "25px",
             }}
           >
             {size.map((item, i) => (
