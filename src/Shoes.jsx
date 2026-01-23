@@ -4,7 +4,7 @@ import { data } from "./data";
 
 function Shoes() {
   const id = "l-3";
-  const { price, name, descImag, themImg, phone, slug } = data.filter(
+  const { price, name, descImag, themImg, slug } = data.filter(
     (item) => item?.id === id,
   )[0];
   return (
@@ -64,7 +64,7 @@ function Shoes() {
           >
             {slug}
           </Typography>
-          <Typography
+          {/* <Typography
             id="title"
             sx={{
               textAlign: "right",
@@ -83,7 +83,7 @@ function Shoes() {
             >
               {phone}
             </a>
-          </Typography>
+          </Typography> */}
 
           <Typography sx={{ marginBottom: "2px", textAlign: "right" }}>
             <Rating value={5} readOnly />

@@ -2157,9 +2157,10 @@ export default function Form({ id }) {
               gap: "2px",
             }}
           >
-            {clr.map((item) => (
+            {clr.map((item, i) => (
               <>
                 <Box
+                  key={i}
                   onClick={(e) => {
                     handleModel(e);
                     setModelColr(item);
@@ -2250,128 +2251,38 @@ export default function Form({ id }) {
           </Box>
 
           <Box
-            flexDirection={"row"}
             sx={{
-              marginTop: "25px",
-              display: "flex",
+              display: "grid",
+              gridTemplateColumns: "repeat(5, max-content)",
+              gap: "4px",
               justifyContent: "center",
-              alignItems: "center",
-              gap: "2px",
+              marginTop: "15px",
             }}
           >
-            {size.map((item) => {
-              return (
-                <>
-                  <Box
-                    onClick={(e) => {
-                      handleModel(e);
-                      setModelSize(item);
-                    }}
-                    sx={{
-                      //backgroundColor: "#f5f5dc",
-                      width: "fit-content",
-                      height: "50px",
-                      marginRight: "4px",
-                      border: "1px red solid",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      fontWeight: "bold",
-                      padding: "8px 13px",
-                      borderRadius: "12px",
-                    }}
-                  >
-                    {item}
-                  </Box>
-                </>
-              );
-            })}
-            {/*<Box
-              onClick={(e) => {
-                handleModel(e);
-                setModelSize("42");
-              }}
-              sx={{
-                //backgroundColor: "#f5f5dc",
-                width: "50px",
-                height: "50px",
-                marginRight: "4px",
-                border: "1px red solid",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: "bold",
-                padding: "20px 30px",
-                borderRadius: "12px",
-              }}
-            >
-              42
-            </Box>
-
-            <Box
-              onClick={(e) => {
-                handleModel(e);
-                setModelSize("44");
-              }}
-              sx={{
-                //backgroundColor: "#f5f5dc",
-                width: "50px",
-                height: "50px",
-                marginRight: "4px",
-                border: "1px red solid",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: "bold",
-                padding: "20px 30px",
-                borderRadius: "12px",
-              }}
-            >
-              44
-            </Box>
-            <Box
-              onClick={(e) => {
-                handleModel(e);
-                setModelSize("46");
-              }}
-              sx={{
-                //backgroundColor: "#f5f5dc",
-                width: "50px",
-                height: "50px",
-                marginRight: "4px",
-                border: "1px red solid",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: "bold",
-                padding: "20px 30px",
-                borderRadius: "12px",
-              }}
-            >
-              46
-            </Box>
-            <Box
-              onClick={(e) => {
-                handleModel(e);
-                setModelSize("48");
-              }}
-              sx={{
-                //backgroundColor: "#f5f5dc",
-                width: "50px",
-                height: "50px",
-                marginRight: "4px",
-                border: "1px red solid",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: "bold",
-                padding: "20px 30px",
-                borderRadius: "12px",
-              }}
-            >
-              48
-            </Box>*/}
+            {size.map((item, i) => (
+              <Box
+                key={i}
+                onClick={(e) => {
+                  handleModel(e);
+                  setModelSize(item);
+                }}
+                sx={{
+                  height: "44px",
+                  border: "1px solid red",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontWeight: "bold",
+                  padding: "4px 10px",
+                  borderRadius: "10px",
+                  cursor: "pointer",
+                }}
+              >
+                {item}
+              </Box>
+            ))}
           </Box>
+
           <Box
             sx={{
               marginTop: "20px",
