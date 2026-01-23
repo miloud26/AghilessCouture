@@ -1819,7 +1819,7 @@ export default function Form({ id }) {
   const [modelSize, setModelSize] = useState("");
   const fakeBtn = false;
   const [correctNumber, setCorrectNumber] = useState(false);
-  const [delevry, setDelevery] = useState("0");
+  const [delevry, setDelevery] = useState(0);
   const phoneInput = useRef(null);
 
   const { clr, size, price } = data.filter((item) => item.id === id)[0];
@@ -1926,7 +1926,7 @@ export default function Form({ id }) {
   //console.log(window.location.href[window.location.href.length - 1]);
 
   localStorage.setItem("baseURL", window.location.pathname);
-
+  console.log(delevry);
   return (
     <Box>
       {purchaise ? (
@@ -2124,7 +2124,9 @@ export default function Form({ id }) {
                 id="priceDelevery"
                 sx={{ fontWeight: "bold", fontSize: "22px" }}
               >
-                {delevry} دج
+                {delevry == 0 || delevry == undefined
+                  ? "حسب الولاية"
+                  : `${delevry} دج`}
               </Typography>
             </Box>
             <Box
@@ -2143,7 +2145,9 @@ export default function Form({ id }) {
                 id="total"
                 sx={{ fontWeight: "bold", fontSize: "22px" }}
               >
-                {+quantity * price + +delevry} دج
+                {delevry == 0 || delevry == undefined
+                  ? `${quantity * price} دج`
+                  : `${quantity * price + delevry} دج`}
               </Typography>
             </Box>
           </Box>
